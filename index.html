@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>York2858 · 个人主页</title>
+  <meta name="description" content="York2858 的个人主页 — 项目与链接。" />
+  <meta name="theme-color" content="#0b0f19" />
+  <meta property="og:title" content="York2858 · 个人主页" />
+  <meta property="og:description" content="York2858 的个人主页 — 项目与链接。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://york2858.loc.cc/" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0f19;
+      --bg-soft: #111827;
+      --card: rgba(255, 255, 255, 0.04);
+      --line: rgba(255, 255, 255, 0.1);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --ok: #34d399;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(60rem 32rem at 85% -10%, rgba(129, 140, 248, 0.22), transparent 60%),
+        radial-gradient(48rem 28rem at -5% 110%, rgba(56, 189, 248, 0.18), transparent 60%),
+        var(--bg);
+      display: flex;
+      flex-direction: column;
+    }
+    a { color: inherit; }
+    .wrap { width: min(960px, 100% - 2.5rem); margin: 0 auto; }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.4rem 0;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 0.6rem;
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #0b0f19;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+    .top-link {
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-decoration: none;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0.45rem 0.9rem;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .top-link:hover { color: var(--text); border-color: rgba(255, 255, 255, 0.3); }
+    main { flex: 1; padding: 3.5rem 0 4rem; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0.35rem 0.8rem;
+      background: var(--card);
+    }
+    .dot {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.15);
+    }
+    h1 {
+      font-size: clamp(2.4rem, 7vw, 4.25rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin: 1.25rem 0 1rem;
+    }
+    h1 .grad {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .lead {
+      max-width: 36rem;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.75;
+      margin: 0 0 2rem;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 3rem; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border-radius: 0.7rem;
+      padding: 0.75rem 1.15rem;
+      border: 1px solid var(--line);
+      transition: transform 0.15s, border-color 0.2s, background 0.2s;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: rgba(255, 255, 255, 0.32); }
+    .btn-primary {
+      color: #0b0f19;
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      border: 1px solid var(--line);
+      background: var(--card);
+      border-radius: 1rem;
+      padding: 1.25rem 1.3rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .card:hover { border-color: rgba(255, 255, 255, 0.22); transform: translateY(-2px); }
+    .card h2 {
+      font-size: 0.95rem;
+      margin: 0 0 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .card p { margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.65; }
+    .card a { color: var(--accent); text-decoration: none; }
+    .card a:hover { text-decoration: underline; }
+    .ico { font-size: 1rem; line-height: 1; }
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 1.5rem 0 2rem;
+      color: var(--muted);
+      font-size: 0.82rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+      justify-content: space-between;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/">
+        <span class="brand-mark">Y</span>
+        <span>York2858</span>
+      </a>
+      <a class="top-link" href="https://github.com/York2858" target="_blank" rel="noopener">GitHub ↗</a>
+    </header>
+
+    <main>
+      <span class="eyebrow"><span class="dot"></span>站点在线 · york2858.loc.cc</span>
+      <h1>你好，我是<br /><span class="grad">York2858</span></h1>
+      <p class="lead">
+        欢迎来到我的个人主页。这里收集我的开源项目、小工具和常用链接。
+        页面托管于 GitHub Pages，简洁、长期在线。
+      </p>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/York2858" target="_blank" rel="noopener">
+          <span class="ico">★</span> 访问 GitHub
+        </a>
+        <a class="btn" href="https://github.com/York2858?tab=repositories" target="_blank" rel="noopener">
+          <span class="ico">⌘</span> 查看仓库
+        </a>
+      </div>
+
+      <section class="grid" aria-label="站点信息">
+        <article class="card">
+          <h2><span class="ico">👤</span> 关于</h2>
+          <p>个人开发者，喜欢折腾浏览器脚本、自动化工具和网络技术。</p>
+        </article>
+        <article class="card">
+          <h2><span class="ico">📦</span> 项目</h2>
+          <p>所有公开项目都在 <a href="https://github.com/York2858?tab=repositories" target="_blank" rel="noopener">GitHub 仓库列表</a> 中持续更新。</p>
+        </article>
+        <article class="card">
+          <h2><span class="ico">🌐</span> 本站</h2>
+          <p>域名 <strong>york2858.loc.cc</strong>，由 GitHub Pages 提供静态托管与 HTTPS 访问。</p>
+        </article>
+      </section>
+    </main>
+
+    <footer>
+      <span>© <span id="year">2026</span> York2858</span>
+      <span>york2858.loc.cc</span>
+    </footer>
+  </div>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
